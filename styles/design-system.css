@@ -2091,8 +2091,10 @@ body.page-work .lib-card[hidden] {
 }
 
 body.page-work .lib-card-image::after {
-  inset: 28% 0 0;
-  background: linear-gradient(transparent, rgb(15 17 16 / 76%));
+  inset: 0;
+  background:
+    linear-gradient(rgb(0 0 0 / 15%), rgb(0 0 0 / 15%)),
+    linear-gradient(transparent 28%, rgb(15 17 16 / 76%));
 }
 
 body.page-work .project-hover-info {
@@ -2166,7 +2168,7 @@ body.page-work .project-details {
 
   body.page-work .project-hover-info .project-title { font-size: 0.72rem; }
   body.page-work .project-category { font-size: 0.56rem; }
-  body.page-work .project-summary { display: none; }
+  body.page-work .project-summary { font-size: 0.6rem; }
   body.page-work .project-details { font-size: 0.52rem; }
   body.page-work .lib-card-image .project-arrow { right: 0.5rem; bottom: 0.45rem; }
 }
