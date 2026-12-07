@@ -129,3 +129,42 @@ const updateShadePosition = () => {
 window.addEventListener("scroll", updateShadePosition, { passive: true });
 window.addEventListener("resize", updateShadePosition);
 updateShadePosition();
+
+// Home "Selected work": on phones the grid becomes a swipe carousel.
+// The card in view is sharp; the others are blurred (see .hm-work-grid in pages.css).
+const workGrid = document.querySelector(".hm-work-grid");
+if (workGrid) {
+  const mobileQuery = window.matchMedia("(max-width: 640px)");
+  const workCards = [...workGrid.querySelectorAll(".hm-card")];
+  let ticking = false;
+
+  const updateActive = () => {
+    ticking = false;
+    if (!workGrid.classList.contains("is-carousel")) return;
+    const gridLeft = workGrid.getBoundingClientRect().left + parseFloat(getComputedStyle(workGrid).paddingLeft);
+    let closest = workCards[0];
+    let best = Infinity;
+    workCards.forEach((card) => {
+      const distance = Math.abs(card.getBoundingClientRect().left - gridLeft);
+      if (distance < best) { best = distance; closest = card; }
+    });
+    workCards.forEach((card) => card.classList.toggle("is-active", card === closest));
+  };
+
+  const onScroll = () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(updateActive); }
+  };
+
+  const syncCarousel = () => {
+    const on = mobileQuery.matches;
+    workGrid.classList.toggle("is-carousel", on);
+    // Cards scroll sideways here, so show them all instead of waiting for the scroll reveal.
+    if (on) workCards.forEach((card) => card.classList.add("is-visible"));
+    else workCards.forEach((card) => card.classList.remove("is-active"));
+    updateActive();
+  };
+
+  workGrid.addEventListener("scroll", onScroll, { passive: true });
+  mobileQuery.addEventListener("change", syncCarousel);
+  syncCarousel();
+}
