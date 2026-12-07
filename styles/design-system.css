@@ -2682,3 +2682,32 @@ body.page-index main:not(#main).home-main .home-scroll-cue {
   body.page-index main:not(#main).home-main > .home-hero::before,
   body.page-index main:not(#main).home-main > .home-hero::after { animation: none; }
 }
+
+/* Contact: the one highlighted action in the nav and footer, using the home gradient */
+body > .site-header .navlinks a.nav-cta {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(100deg, #8aa6e8 0%, #b49be6 32%, #e79cba 64%, #f0b48c 100%);
+  background-size: 140% 100%;
+  background-position: 0% 50%;
+  color: #fff;
+  font-weight: 500;
+  transition: background-position .5s cubic-bezier(.2,.7,.2,1), transform .25s ease;
+}
+
+body > .site-header .navlinks a.nav-cta:hover {
+  background-position: 100% 50%;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+body > .site-header.scrolled .navlinks a.nav-cta {
+  padding: 0.35rem 0.75rem;
+}
+
+@media (min-width: 761px) {
+  body > .site-header.scrolled > .wrap {
+    width: min(380px, calc(100% - 2rem));
+    max-width: 380px;
+  }
+}
