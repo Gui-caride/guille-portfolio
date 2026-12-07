@@ -150,8 +150,8 @@
   }
   @media(max-width:520px){.lib-grid{grid-template-columns:1fr}.work-intro h1{font-size:clamp(2.8rem,12vw,4rem)}}
 </style>
-<link rel="stylesheet" href="styles/design-system.css?v=20261207b">
-<link rel="stylesheet" href="styles/footer.css?v=20261207c">
+<link rel="stylesheet" href="styles/design-system.css?v=20261207d">
+<link rel="stylesheet" href="styles/footer.css?v=20261207d">
 </head>
 <body id="top">
 
@@ -257,7 +257,6 @@
           <span class="lib-tags">${(project.tags || [project.category]).map(tag => `<span class="${statusClass}">${tag}</span>`).join('')}</span>
           <span class="project-hover-info">
             <span class="project-title">${project.title}</span>
-            <span class="project-category">${previewMeta}</span>
             <span class="project-summary">${project.summary}</span>
             ${project.previewDetails === false || !projectDetails ? '' : `<span class="project-details">${projectDetails}</span>`}
           </span>
