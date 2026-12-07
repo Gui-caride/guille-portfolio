@@ -364,11 +364,11 @@ body.page-about::before {
 }
 
 #main .hm-about-text {
-  max-width: 32ch;
-  font-size: clamp(1.6rem, 3.2vw, 2.75rem);
+  max-width: 90ch;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
   font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -.035em;
+  line-height: 1.25;
+  letter-spacing: -.025em;
 }
 
 #main .hm-about-text span {
