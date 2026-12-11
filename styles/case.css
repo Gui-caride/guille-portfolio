@@ -656,3 +656,12 @@ body:has(#main.cs)::before {
 #main.cs .cs-gallery .cs-fig--wide{grid-column:1 / -1}
 #main.cs .cs-gallery .cs-fig--wide .cs-shot{aspect-ratio:1 / 1;max-width:720px;margin-inline:auto}
 #main.cs .cs-gallery .cs-shot--square img{object-fit:contain}
+
+/* Gallery in pairs: two images per row; an odd last image sits centred at half width */
+#main.cs .cs-gallery--pairs figure:first-child:nth-last-child(odd){grid-column:auto}
+#main.cs .cs-gallery--pairs .cs-shot,
+#main.cs .cs-gallery--pairs figure:first-child:nth-last-child(odd) .cs-shot{aspect-ratio:828 / 640}
+#main.cs .cs-gallery--pairs figure:last-child:nth-child(odd){grid-column:1 / -1;width:calc(50% - .5rem);justify-self:center}
+@media (max-width: 640px){
+  #main.cs .cs-gallery--pairs figure:last-child:nth-child(odd){width:100%}
+}
